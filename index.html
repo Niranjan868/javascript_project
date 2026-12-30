@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">📚</span><div><h1>Library Manager</h1><p>Simple book management system</p></div></div>
+    <span class="tag">JavaScript Project</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">LIBRARY DASHBOARD</p><h2>Manage your library</h2><p class="subtext">Add books, track availability and manage borrowing in one place.</p></div>
+      <button class="primary" id="showAddBtn">＋ Add New Book</button>
+    </section>
+
+    <section class="stats" aria-label="Library statistics">
+      <article class="stat-card"><span class="stat-label">Total books</span><strong id="totalBooks">0</strong><span class="stat-icon">📚</span></article>
+      <article class="stat-card"><span class="stat-label">Available</span><strong id="availableBooks">0</strong><span class="stat-icon">✅</span></article>
+      <article class="stat-card"><span class="stat-label">Issued</span><strong id="issuedBooks">0</strong><span class="stat-icon">📖</span></article>
+    </section>
+
+    <section class="panel" id="formPanel" hidden>
+      <div class="panel-heading"><div><h3 id="formTitle">Add a book</h3><p>Enter the book information below.</p></div><button class="icon-button" id="closeFormBtn" aria-label="Close form">✕</button></div>
+      <form id="bookForm">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <label>Book title<input id="bookTitle" type="text" placeholder="e.g. Java Programming" required maxlength="100"></label>
+          <label>Author name<input id="bookAuthor" type="text" placeholder="e.g. James Gosling" required maxlength="80"></label>
+          <label>Category<input id="bookCategory" type="text" placeholder="e.g. Computer Science" maxlength="60"></label>
+        </div>
+        <div class="form-actions"><button class="primary" type="submit" id="saveBtn">Save Book</button><button class="secondary" type="button" id="cancelBtn">Cancel</button></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-heading"><div><h3>Book collection</h3><p>Search and manage your library books.</p></div>
+        <div class="filters"><input id="searchInput" type="search" placeholder="Search title, author or ID..."><select id="statusFilter" aria-label="Filter by status"><option value="all">All books</option><option value="available">Available</option><option value="issued">Issued</option></select></div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Book</th><th>Book ID</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bookTableBody"></tbody></table>
+        <div class="empty-state" id="emptyState"><span>📘</span><h3>No books found</h3><p>Add a book or change your search filters.</p></div>
+      </div>
+    </section>
+    <footer>Library Management System <span>•</span> Built with HTML, CSS and JavaScript</footer>
+  </main>
+
+  <dialog id="issueDialog">
+    <form method="dialog" id="issueForm">
+      <div class="panel-heading"><div><h3>Issue book</h3><p id="issueBookName"></p></div><button class="icon-button" value="cancel" aria-label="Close">✕</button></div>
+      <input type="hidden" id="issueBookId">
+      <label>Student name<input id="studentName" type="text" required maxlength="80" placeholder="Enter student name"></label>
+      <div class="form-actions"><button class="primary" type="submit">Confirm issue</button><button class="secondary" value="cancel">Cancel</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
